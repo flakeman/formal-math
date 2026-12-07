@@ -1,0 +1,9 @@
+name = "kerr-penrose-limit"
+version = "0.1.0"
+defaultTargets = ["KerrPenrose", "Challenge"]
+
+[[lean_lib]]
+name = "KerrPenrose"
+
+[[lean_lib]]
+name = "Challenge"
