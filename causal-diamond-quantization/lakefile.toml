@@ -1,0 +1,9 @@
+name = "causal-diamond-quantization"
+version = "0.1.0"
+defaultTargets = ["CausalDiamond", "Challenge"]
+
+[[lean_lib]]
+name = "CausalDiamond"
+
+[[lean_lib]]
+name = "Challenge"

@@ -1,0 +1,29 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Machine-Checked Verification of Causal Diamond Finite-Dimensionality in Algebraic Quantum Gravity}
+\author{Vladimir Kulanov}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a machine-checked formalization in Lean 4 (\texttt{v4.36.0}) of the finite-dimensional Hilbert space bound for null-cone causal diamonds in algebraic quantum gravity, motivated by recent null-cone quantization results (\texttt{arXiv:2611.34924}). We prove that tensor-product composition of independent causal diamonds preserves both the exponential dimension bound $\dim(\mathcal{H}_1 \otimes \mathcal{H}_2) \le 2^{B_1 + B_2}$ and the horizon area capacity inequality.
+\end{abstract}
+
+\section{Formalization in Lean 4}
+In \texttt{CausalDiamond/Proof.lean}, we define \texttt{CausalDiamondBound} ($\dim \mathcal{H} \le 2^B \land 4 \ell_P^2 B \le k_B A$) and prove:
+\begin{theorem}[Causal Diamond Tensor Bound]
+If $D_1$ and $D_2$ satisfy \texttt{CausalDiamondBound} and embed into a causal diamond of area $A \ge A_1 + A_2$, then $\mathcal{H}_1 \otimes \mathcal{H}_2$ satisfies \texttt{CausalDiamondBound} with bit-capacity $B_1 + B_2$.
+\end{theorem}
+
+\section{Verification}
+The project builds cleanly via \texttt{lake build} on \texttt{leanprover/lean4:v4.36.0} with zero \texttt{sorry} steps and zero external axioms.
+
+\end{document}
