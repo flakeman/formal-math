@@ -1,0 +1,1 @@
+C:\Users\Vladimir\Desktop\Архив\ проектов\Бивалютные\ 2.0\formal-math-open\experiments\dag_search_rust\target\release\dag_search_rust.exe: C:\Users\Vladimir\Desktop\Архив\ проектов\Бивалютные\ 2.0\formal-math-open\experiments\dag_search_rust\src\main.rs

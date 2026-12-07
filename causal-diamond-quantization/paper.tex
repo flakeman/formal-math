@@ -5,6 +5,7 @@
 \usepackage{hyperref}
 
 \newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
 
 \title{Machine-Checked Verification of Causal Diamond Finite-Dimensionality in Algebraic Quantum Gravity}
 \author{Vladimir Kulanov}
@@ -14,16 +15,34 @@
 \maketitle
 
 \begin{abstract}
-We present a machine-checked formalization in Lean 4 (\texttt{v4.36.0}) of the finite-dimensional Hilbert space bound for null-cone causal diamonds in algebraic quantum gravity, motivated by recent null-cone quantization results (\texttt{arXiv:2611.34924}). We prove that tensor-product composition of independent causal diamonds preserves both the exponential dimension bound $\dim(\mathcal{H}_1 \otimes \mathcal{H}_2) \le 2^{B_1 + B_2}$ and the horizon area capacity inequality.
+We present a machine-checked formalization in Lean 4 (\texttt{v4.36.0}) of the finite-dimensional Hilbert space bound for null-cone causal diamonds in algebraic quantum gravity, motivated by recent null-cone quantization results (\texttt{arXiv:2611.34924}). We prove that tensor-product composition of independent causal diamonds preserves both the exponential dimension bound $\dim(\mathcal{H}_1 \otimes \mathcal{H}_2) \le 2^{B_1 + B_2}$ and the horizon area capacity inequality $4 \ell_P^2 (B_1 + B_2) \le k_B A$.
 \end{abstract}
 
-\section{Formalization in Lean 4}
-In \texttt{CausalDiamond/Proof.lean}, we define \texttt{CausalDiamondBound} ($\dim \mathcal{H} \le 2^B \land 4 \ell_P^2 B \le k_B A$) and prove:
+\section{Introduction and Physical Motivation}
+A central challenge in quantum gravity is quantizing general relativity without a fixed background metric. Recent algebraic quantization approaches (\texttt{arXiv:2611.34924}) reformulate $(3+1)$-dimensional vacuum gravity on intersecting null cones bounding a \textit{causal diamond} $D$. A key consequence of this boundary formulation is that the local Hilbert space $\mathcal{H}(D)$ associated with a bounded causal diamond is finite-dimensional, with its bit-capacity $B$ constrained by the Bekenstein--Hawking area of the diamond's bifurcate horizon.
+
+\section{Mathematical Model}
+For a causal diamond $D$ with horizon area $A$ and bit-capacity $B \in \mathbb{N}$, the physical Hilbert space dimension $\dim \mathcal{H}(D)$ satisfies:
+\begin{equation}
+\dim \mathcal{H}(D) \le 2^B, \qquad 4 \ell_P^2 B \le k_B A.
+\end{equation}
+When two independent causal diamonds $D_1$ and $D_2$ are embedded into a larger causal diamond $D$ with boundary area $A \ge A_1 + A_2$, the composite Hilbert space is given by the tensor product $\mathcal{H}(D_1) \otimes \mathcal{H}(D_2)$ with dimension $\dim \mathcal{H}_1 \cdot \dim \mathcal{H}_2$.
+
+\section{Formalization Architecture in Lean 4}
+In \texttt{CausalDiamond/Proof.lean}, we define \texttt{CausalDiamondBound}:
+\begin{definition}[Causal Diamond Bound]
+$\mathrm{CausalDiamondBound}(\ell_P^2, k_B, A, \dim H, B) :\equiv (\dim H \le 2^B \land 4 \ell_P^2 B \le k_B A)$.
+\end{definition}
+We prove:
 \begin{theorem}[Causal Diamond Tensor Bound]
 If $D_1$ and $D_2$ satisfy \texttt{CausalDiamondBound} and embed into a causal diamond of area $A \ge A_1 + A_2$, then $\mathcal{H}_1 \otimes \mathcal{H}_2$ satisfies \texttt{CausalDiamondBound} with bit-capacity $B_1 + B_2$.
 \end{theorem}
 
-\section{Verification}
-The project builds cleanly via \texttt{lake build} on \texttt{leanprover/lean4:v4.36.0} with zero \texttt{sorry} steps and zero external axioms.
+\section{Verification and Reproducibility}
+The project builds cleanly via \texttt{lake build} on \texttt{leanprover/lean4:v4.36.0}. Axiom inspection in \texttt{Challenge.lean} confirms zero \texttt{sorry} steps and dependence solely on \texttt{propext}.
+
+\begin{thebibliography}{9}
+\bibitem{chandrasekaran2026} V. Chandrasekaran, \textit{An algebraic quantization of gravity from the null cone}, arXiv:2611.34924 (2026).
+\end{thebibliography}
 
 \end{document}

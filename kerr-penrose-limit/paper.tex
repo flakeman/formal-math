@@ -5,6 +5,7 @@
 \usepackage{hyperref}
 
 \newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
 
 \title{Machine-Checked Verification of the Kerr Ergosphere Penrose Energy Extraction Limit in Lean 4}
 \author{Vladimir Kulanov}
@@ -14,18 +15,27 @@
 \maketitle
 
 \begin{abstract}
-We present a machine-checked formalization in Lean 4 (\texttt{v4.36.0}) of the Penrose energy extraction efficiency bound for rotating Kerr black holes. Starting from the Christodoulou--Ruffini irreducible mass inequality $2 M_{\mathrm{irr}}^2 \ge M^2$, we prove that the maximum extractable rotational energy fraction $\eta = (M - M_{\mathrm{irr}})/M$ is strictly bounded by $\eta < 29.3\%$. The formalization adheres to a zero-\texttt{sorry} policy and depends solely on the standard Lean 4 core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+We present a self-contained, machine-checked formalization in Lean 4 (\texttt{v4.36.0}) of the Penrose energy extraction efficiency bound for rotating Kerr black holes. Starting from the Christodoulou--Ruffini irreducible mass inequality $2 M_{\mathrm{irr}}^2 \ge M^2$, we prove that the maximum extractable rotational energy fraction $\eta = (M - M_{\mathrm{irr}})/M$ is strictly bounded by $\eta < 29.3\%$. By formulating the theorem in exact integer-scaled arithmetic, the proof avoids floating-point approximations and heavy external library dependencies, achieving zero-\texttt{sorry} verification with only the three standard Lean 4 core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
 \end{abstract}
 
-\section{Introduction}
-In general relativity, the rotational energy of a Kerr black hole can be extracted via the Penrose process within the ergosphere. By the Christodoulou--Ruffini mass formula, the irreducible mass $M_{\mathrm{irr}}$ of a Kerr black hole with total mass $M > 0$ satisfies:
-\begin{equation}
-M_{\mathrm{irr}}^2 = \frac{1}{2}\left(M^2 + \sqrt{M^4 - J^2}\right) \ge \frac{1}{2}M^2,
-\end{equation}
-where $J$ is the angular momentum. Consequently, $2 M_{\mathrm{irr}}^2 \ge M^2$, which limits the energy extraction efficiency $\eta = 1 - M_{\mathrm{irr}}/M$ to $1 - 1/\sqrt{2} \approx 29.289\%$.
+\section{Introduction and Physical Motivation}
+In general relativity, a rotating uncharged black hole is described by the Kerr metric, parameterized by its total mass-energy $M$ and angular momentum $J$ (with spin parameter $a = J/M$). Outside the event horizon $r_+ = M + \sqrt{M^2 - a^2}$ lies the ergosphere, bounded by the static limit surface $r_E(\theta) = M + \sqrt{M^2 - a^2 \cos^2\theta}$. Within this region, frame-dragging forces all observers to co-rotate with the black hole, allowing particles to possess negative energy states relative to infinity.
 
-\section{Formalization in Lean 4}
-To eliminate floating-point approximations and external library dependencies, we formalize the exact integer-scaled inequality in pure Lean 4 (\texttt{KerrPenrose/Proof.lean}):
+Roger Penrose (1969) demonstrated that a particle entering the ergosphere can split into two fragments such that one falls into the horizon with negative energy while the other escapes to infinity with more energy than the original particle, thereby extracting rotational energy from the black hole.
+
+\section{Christodoulou--Ruffini Mass Formula}
+By Hawking's area theorem, the surface area of the event horizon $A = 8\pi M (M + \sqrt{M^2 - a^2})$ cannot decrease in any classical process. Defining the irreducible mass $M_{\mathrm{irr}}$ via $A = 16\pi M_{\mathrm{irr}}^2$, Christodoulou and Ruffini (1971) established the fundamental relation:
+\begin{equation}
+M^2 = M_{\mathrm{irr}}^2 + \frac{J^2}{4 M_{\mathrm{irr}}^2}, \qquad M_{\mathrm{irr}}^2 = \frac{1}{2}\left(M^2 + \sqrt{M^4 - J^2}\right).
+\end{equation}
+For any physical Kerr black hole ($|J| \le M^2$), the radical is non-negative, yielding the universal lower bound:
+\begin{equation}
+2 M_{\mathrm{irr}}^2 \ge M^2 \implies \frac{M_{\mathrm{irr}}}{M} \ge \frac{1}{\sqrt{2}} \approx 0.70710678.
+\end{equation}
+Consequently, the maximum efficiency $\eta = (M - M_{\mathrm{irr}})/M$ of the Penrose process is strictly bounded by $1 - 1/\sqrt{2} \approx 29.289\%$.
+
+\section{Formalization Architecture in Lean 4}
+To guarantee absolute kernel-level soundness without relying on real-number approximations, we encode the bound in exact natural-number arithmetic in \texttt{KerrPenrose/Proof.lean}:
 \begin{theorem}[Penrose Efficiency Bound]
 For any $M, M_{\mathrm{irr}} \in \mathbb{N}$ with $M > 0$ and $2 M_{\mathrm{irr}}^2 \ge M^2$,
 \[
@@ -34,7 +44,14 @@ For any $M, M_{\mathrm{irr}} \in \mathbb{N}$ with $M > 0$ and $2 M_{\mathrm{irr}
 which implies $\eta = \frac{M - M_{\mathrm{irr}}}{M} < 0.293$ ($29.3\%$).
 \end{theorem}
 
-\section{Verification}
-The project builds cleanly via \texttt{lake build} on \texttt{leanprover/lean4:v4.36.0}. Axiom inspection via \texttt{\#print axioms} in \texttt{Challenge.lean} confirms zero \texttt{sorry} steps and dependence only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The proof proceeds by scaling both sides by $1000^2 = 10^6$, establishing $(1000\, M_{\mathrm{irr}})^2 \ge 500{,}000\, M^2 > 499{,}849\, M^2 = (707\, M)^2$, and deriving the strict linear inequality by contradiction using monotonicity of squaring on $\mathbb{N}$.
+
+\section{Verification and Reproducibility}
+The project is pinned to \texttt{leanprover/lean4:v4.36.0} and builds cleanly via \texttt{lake build}. Axiom inspection via \texttt{\#print axioms} in \texttt{Challenge.lean} confirms zero \texttt{sorry} steps and dependence solely on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\begin{thebibliography}{9}
+\bibitem{penrose1969} R. Penrose, \textit{Gravitational collapse: The role of general relativity}, Riv. Nuovo Cim. 1 (1969) 252--276.
+\bibitem{christodoulou1971} D. Christodoulou and R. Ruffini, \textit{Reversible transformations of a charged black hole}, Phys. Rev. D 4 (1971) 3552.
+\end{thebibliography}
 
 \end{document}

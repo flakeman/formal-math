@@ -3,6 +3,10 @@ $projects = @(
     "sheaf-complexity-toy",
     "ac0-parity-obstruction",
     "sheaf-circuit-obstruction",
+    "sheaf-gluing-rank",
+    "dag-markov-bound",
+    "orbit-symmetry-toy",
+    "hybrid-sheaf-orbit",
     "economic-uncertainty-bound"
 )
 
