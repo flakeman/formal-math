@@ -1,0 +1,40 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Machine-Checked Verification of the Kerr Ergosphere Penrose Energy Extraction Limit in Lean 4}
+\author{Vladimir Kulanov}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a machine-checked formalization in Lean 4 (\texttt{v4.36.0}) of the Penrose energy extraction efficiency bound for rotating Kerr black holes. Starting from the Christodoulou--Ruffini irreducible mass inequality $2 M_{\mathrm{irr}}^2 \ge M^2$, we prove that the maximum extractable rotational energy fraction $\eta = (M - M_{\mathrm{irr}})/M$ is strictly bounded by $\eta < 29.3\%$. The formalization adheres to a zero-\texttt{sorry} policy and depends solely on the standard Lean 4 core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+\end{abstract}
+
+\section{Introduction}
+In general relativity, the rotational energy of a Kerr black hole can be extracted via the Penrose process within the ergosphere. By the Christodoulou--Ruffini mass formula, the irreducible mass $M_{\mathrm{irr}}$ of a Kerr black hole with total mass $M > 0$ satisfies:
+\begin{equation}
+M_{\mathrm{irr}}^2 = \frac{1}{2}\left(M^2 + \sqrt{M^4 - J^2}\right) \ge \frac{1}{2}M^2,
+\end{equation}
+where $J$ is the angular momentum. Consequently, $2 M_{\mathrm{irr}}^2 \ge M^2$, which limits the energy extraction efficiency $\eta = 1 - M_{\mathrm{irr}}/M$ to $1 - 1/\sqrt{2} \approx 29.289\%$.
+
+\section{Formalization in Lean 4}
+To eliminate floating-point approximations and external library dependencies, we formalize the exact integer-scaled inequality in pure Lean 4 (\texttt{KerrPenrose/Proof.lean}):
+\begin{theorem}[Penrose Efficiency Bound]
+For any $M, M_{\mathrm{irr}} \in \mathbb{N}$ with $M > 0$ and $2 M_{\mathrm{irr}}^2 \ge M^2$,
+\[
+1000\, M_{\mathrm{irr}} > 707\, M,
+\]
+which implies $\eta = \frac{M - M_{\mathrm{irr}}}{M} < 0.293$ ($29.3\%$).
+\end{theorem}
+
+\section{Verification}
+The project builds cleanly via \texttt{lake build} on \texttt{leanprover/lean4:v4.36.0}. Axiom inspection via \texttt{\#print axioms} in \texttt{Challenge.lean} confirms zero \texttt{sorry} steps and dependence only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\end{document}
