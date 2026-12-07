@@ -10,8 +10,8 @@ Each project lives in its own dedicated repository with a pinned `lean-toolchain
 | :--- | :--- | :--- | :--- | :--- |
 | **Kerr Ergosphere Penrose Energy Extraction Limit** | Astrophysics / General Relativity | [flakeman/kerr-penrose-limit](https://github.com/flakeman/kerr-penrose-limit) | `lake build` (0 `sorry`) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24954354.svg)](https://doi.org/10.5281/zenodo.24954354) |
 | **Bekenstein–Hawking Holographic Entropy Bound** | Astrophysics / Holography | [flakeman/bekenstein-hawking-bound](https://github.com/flakeman/bekenstein-hawking-bound) | `lake build` (0 `sorry`, 0 axioms) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24956335.svg)](https://doi.org/10.5281/zenodo.24956335) |
-| **Algebraic Quantization on Null-Cone Causal Diamonds** | Quantum Gravity (`arXiv:2611.34924`) | [flakeman/causal-diamond-quantization](https://github.com/flakeman/causal-diamond-quantization) | `lake build` (0 `sorry`) | *Pending release* |
-| **Wealth Condensation Phase Transition** | Econophysics / Cross-Domain | [flakeman/wealth-condensation-transition](https://github.com/flakeman/wealth-condensation-transition) | `lake build` (0 `sorry`) | *Pending release* |
+| **Algebraic Quantization on Null-Cone Causal Diamonds** | Quantum Gravity (`arXiv:2611.34924`) | [flakeman/causal-diamond-quantization](https://github.com/flakeman/causal-diamond-quantization) | `lake build` (0 `sorry`) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24957502.svg)](https://doi.org/10.5281/zenodo.24957502) |
+| **Wealth Condensation Phase Transition** | Econophysics / Cross-Domain | [flakeman/wealth-condensation-transition](https://github.com/flakeman/wealth-condensation-transition) | `lake build` (0 `sorry`) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24957506.svg)](https://doi.org/10.5281/zenodo.24957506) |
 
 ## Verification Standard
 Every project in this collection satisfies:
