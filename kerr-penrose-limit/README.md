@@ -1,5 +1,7 @@
 # Kerr Ergosphere Penrose Energy Extraction Limit
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24954354.svg)](https://doi.org/10.5281/zenodo.24954354)
+
 A machine-checked formalization in **Lean 4** (`v4.36.0`) of the Penrose energy extraction efficiency bound for rotating Kerr black holes.
 
 ## Verification Standard

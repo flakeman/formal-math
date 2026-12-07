@@ -8,7 +8,7 @@ Each project lives in its own dedicated repository with a pinned `lean-toolchain
 
 | Project | Domain | Repository | Verification | DOI |
 | :--- | :--- | :--- | :--- | :--- |
-| **Kerr Ergosphere Penrose Energy Extraction Limit** | Astrophysics / General Relativity | [flakeman/kerr-penrose-limit](https://github.com/flakeman/kerr-penrose-limit) | `lake build` (0 `sorry`) | *Pending release* |
+| **Kerr Ergosphere Penrose Energy Extraction Limit** | Astrophysics / General Relativity | [flakeman/kerr-penrose-limit](https://github.com/flakeman/kerr-penrose-limit) | `lake build` (0 `sorry`) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24954354.svg)](https://doi.org/10.5281/zenodo.24954354) |
 
 ## Verification Standard
 Every project in this collection satisfies:
