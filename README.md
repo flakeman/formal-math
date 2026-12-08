@@ -12,7 +12,7 @@ Each project lives in its own dedicated repository with a pinned `lean-toolchain
 | **Bekenstein–Hawking Holographic Entropy Bound** | Astrophysics / Holography | [flakeman/bekenstein-hawking-bound](https://github.com/flakeman/bekenstein-hawking-bound) | `lake build` (0 `sorry`, 0 axioms) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24956335.svg)](https://doi.org/10.5281/zenodo.24956335) |
 | **Algebraic Quantization on Null-Cone Causal Diamonds** | Quantum Gravity (`arXiv:2611.34924`) | [flakeman/causal-diamond-quantization](https://github.com/flakeman/causal-diamond-quantization) | `lake build` (0 `sorry`) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24957502.svg)](https://doi.org/10.5281/zenodo.24957502) |
 | **Wealth Condensation Phase Transition** | Econophysics / Cross-Domain | [flakeman/wealth-condensation-transition](https://github.com/flakeman/wealth-condensation-transition) | `lake build` (0 `sorry`) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24957506.svg)](https://doi.org/10.5281/zenodo.24957506) |
-| **Sheaf–CALM Obstruction Bound** | Distributed Consensus / Sheaf Theory | [flakeman/sheaf-calm-consensus](https://github.com/flakeman/sheaf-calm-consensus) | `lake build` (0 `sorry`) | *Pending release* |
+| **Sheaf–CALM Obstruction Bound** | Distributed Consensus / Sheaf Theory | [flakeman/sheaf-calm-consensus](https://github.com/flakeman/sheaf-calm-consensus) | `lake build` (0 `sorry`) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24982288.svg)](https://doi.org/10.5281/zenodo.24982288) |
 
 ## Verification Standard
 Every project in this collection satisfies:
