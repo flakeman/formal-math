@@ -14,11 +14,6 @@ Each project lives in its own dedicated repository with a pinned `lean-toolchain
 | **Wealth Condensation Phase Transition** | Econophysics / Cross-Domain | [flakeman/wealth-condensation-transition](https://github.com/flakeman/wealth-condensation-transition) | `lake build` (0 `sorry`) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24957506.svg)](https://doi.org/10.5281/zenodo.24957506) |
 | **Sheaf–CALM Obstruction Bound** | Distributed Consensus / Sheaf Theory | [flakeman/sheaf-calm-consensus](https://github.com/flakeman/sheaf-calm-consensus) | `lake build` (0 `sorry`) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24982288.svg)](https://doi.org/10.5281/zenodo.24982288) |
 
-## Verification Standard
-Every project in this collection satisfies:
-1. Clean build via `lake build` on its pinned `lean-toolchain`.
-2. **Zero `sorry` policy** — no unproven steps.
-3. Minimal axiom footprint — depends only on standard Lean 4 core axioms (`propext`, `Classical.choice`, `Quot.sound`).
 | **Bose Einstein Geothermal Bound** | Ultracold Matter & Quantum Phases × Geophysics & Climate Dynamics | [flakeman/bose-einstein-geothermal-bound](https://github.com/flakeman/bose-einstein-geothermal-bound) | `lake build` (0 `sorry`) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046079.svg)](https://doi.org/10.5281/zenodo.25046079) |
 | **Cooldown Barrier Reserve And Availability Premium** | Robotics & Control Barrier Functions × Information Theory & Entropy | [flakeman/cooldown-barrier-reserve-and-availability-premium](https://github.com/flakeman/cooldown-barrier-reserve-and-availability-premium) | `lake build` (0 `sorry`) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046083.svg)](https://doi.org/10.5281/zenodo.25046083) |
 | **Curvature Entropy Phonon Transfer Bound** | Astrophysics & General Relativity × Non-Equilibrium Thermodynamics × Phononics & Metamaterials × Geometric Machine Learning | [flakeman/curvature-entropy-phonon-transfer-bound](https://github.com/flakeman/curvature-entropy-phonon-transfer-bound) | `lake build` (0 `sorry`) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046085.svg)](https://doi.org/10.5281/zenodo.25046085) |
@@ -38,3 +33,9 @@ Every project in this collection satisfies:
 | **Sheaf Theory Robotics Boundary Consistency** | Sheaf Theory & Cohomology × Robotics & Control Barrier Functions | [flakeman/sheaf-theory-robotics-boundary-consistency](https://github.com/flakeman/sheaf-theory-robotics-boundary-consistency) | `lake build` (0 `sorry`) | *Pending release* |
 | **Sheaf Theory Robotics Invariance** | Sheaf Theory & Cohomology × Robotics & Control Barrier Functions | [flakeman/sheaf-theory-robotics-invariance](https://github.com/flakeman/sheaf-theory-robotics-invariance) | `lake build` (0 `sorry`) | *Pending release* |
 | **Twisted Cycle Barrier Budget** | Robotics & Control Barrier Functions | [flakeman/twisted-cycle-barrier-budget](https://github.com/flakeman/twisted-cycle-barrier-budget) | `lake build` (0 `sorry`) | *Pending release* |
+
+## Verification Standard
+Every project in this collection satisfies:
+1. Clean build via `lake build` on its pinned `lean-toolchain`.
+2. **Zero `sorry` policy** — no unproven steps.
+3. Minimal axiom footprint — depends only on standard Lean 4 core axioms (`propext`, `Classical.choice`, `Quot.sound`).
