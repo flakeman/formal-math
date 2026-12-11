@@ -4,6 +4,16 @@ A collection of machine-checked mathematical and physical formalizations in **Le
 
 Each project lives in its own dedicated repository with a pinned `lean-toolchain`, a `Challenge.lean` statement, a complete proof verified without `sorry`, and an individual **DOI** via Zenodo.
 
+## Verification Pipeline
+
+```mermaid
+flowchart LR
+    A["Cross-Domain Idea"] --> B["Lean 4 Formalization (lake build, 0 sorry)"]
+    B --> C["UARQP Quality Gate (Proof & Docs Audit)"]
+    C --> D["GitHub Release + Paper PDF"]
+    D --> E["Zenodo Archival (DOI)"]
+```
+
 ## Published Projects
 
 > **Note:** Only projects that have passed strict machine verification in **Lean 4** (`lake build`, zero `sorry`) are published here.
